@@ -35,9 +35,9 @@ export function ClosingCTA() {
 
         <Reveal delay={160}>
           <div className="mt-11 flex flex-wrap justify-center gap-4">
-            <Button href={contactLinks.sms}>Text {site.contact.phoneDisplay}</Button>
-            <Button href={contactLinks.email} variant="outline">
-              Send an email
+            <Button href="/reserve">Reserve a date</Button>
+            <Button href={contactLinks.sms} variant="outline">
+              Text {site.contact.phoneDisplay}
             </Button>
           </div>
         </Reveal>

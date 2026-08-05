@@ -55,10 +55,11 @@ export const site = {
   },
 
   /**
-   * Deployed URL. Update this once the real domain is connected — it is used
-   * for canonical links and social share previews.
+   * Deployed URL. Used for canonical links and social share previews, so it has
+   * to match where the site actually lives. Update it when a real domain
+   * (donscomedor.com) is connected.
    */
-  url: "https://dons-comedor.vercel.app",
+  url: "https://dad-website-tawny.vercel.app",
 } as const;
 
 /** Convenience links so components never rebuild these strings by hand. */
@@ -79,4 +80,5 @@ export const contactLinks = {
 export const navigation: ReadonlyArray<{ label: string; href: string }> = [
   { label: "Home", href: "/" },
   { label: "Menu", href: "/menu" },
+  { label: "Reserve", href: "/reserve" },
 ];

@@ -99,6 +99,34 @@ canonical links and share previews point at the right place.
 
 ---
 
+## The reservation form
+
+`/reserve` posts through a Server Action to Resend. There is no payment step —
+it starts a conversation and Don quotes back.
+
+**Until `RESEND_API_KEY` is set, the form tells visitors to text Don instead.**
+That is deliberate: it never reports success for a request it could not deliver.
+
+To turn delivery on:
+
+1. Create an account at [resend.com](https://resend.com) **using
+   `donestrojillo@gmail.com`**. Resend's shared test sender only delivers to the
+   address the account was created with, so signing up as Don means it works
+   straight away with no domain to configure.
+2. Create an API key.
+3. In Vercel → Settings → Environment Variables, add `RESEND_API_KEY`, then
+   redeploy.
+
+`INQUIRY_TO` and `INQUIRY_FROM` are optional overrides — see `.env.example`.
+Once `donscomedor.com` is verified in Resend, set `INQUIRY_FROM` to an address
+on that domain and mail will stop coming from `onboarding@resend.dev`.
+
+Spam handling is a hidden honeypot field plus a small in-memory rate limit. The
+limit resets on cold start and is not shared between serverless instances —
+acceptable for a business this size, and the honeypot does most of the work.
+
+---
+
 ## Photography
 
 All web images are generated from `_originals/`, which is never served and never

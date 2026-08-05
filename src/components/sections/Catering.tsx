@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/content/site";
 
@@ -68,8 +69,16 @@ export function Catering() {
           ))}
         </ol>
 
+        <Reveal delay={140}>
+          <div className="mt-14">
+            <Button href="/reserve" variant="outlineDark">
+              Reserve a date
+            </Button>
+          </div>
+        </Reveal>
+
         <Reveal delay={160}>
-          <div className="mt-14 inline-flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl bg-cacao/8 px-7 py-5">
+          <div className="mt-8 inline-flex flex-wrap items-center gap-x-8 gap-y-3 rounded-2xl bg-cacao/8 px-7 py-5">
             <p className="text-sm text-cacao/85">
               <span className="font-medium text-char">Whole lechon</span> —{" "}
               {site.leadTimes.lechon} notice
