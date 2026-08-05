@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { DishPlaceholder } from "@/components/ui/DishPlaceholder";
 import { regionLabels, type Dish } from "@/content/menu";
 
 /**
@@ -31,15 +32,7 @@ export function DishCard({ dish }: { dish: Dish }) {
             className="object-cover transition-transform duration-700 ease-[var(--ease-brand)] group-hover:scale-105"
           />
         ) : (
-          <div className="grain absolute inset-0 bg-gradient-to-br from-cacao via-char-soft to-char">
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 flex items-center justify-center font-display text-[8rem] italic leading-none text-cream/8 transition-transform duration-700 ease-[var(--ease-brand)] group-hover:scale-105"
-            >
-              {dish.name.charAt(0)}
-            </span>
-            <span className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-cream/10" />
-          </div>
+          <DishPlaceholder name={dish.name} tone="dark" />
         )}
 
         {/* Badges overlay the image rather than sitting in the text column. In

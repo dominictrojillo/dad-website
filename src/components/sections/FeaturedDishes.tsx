@@ -42,10 +42,10 @@ export function FeaturedDishes() {
 
         <Reveal delay={120}>
           <div className="mt-14 flex flex-wrap items-center gap-4">
-            <Button href={contactLinks.sms}>Text to order</Button>
-            <p className="text-sm text-cream/50">
-              Tell him the date and how many people. He&rsquo;ll take it from there.
-            </p>
+            <Button href="/menu">See the full menu</Button>
+            <Button href={contactLinks.sms} variant="outline">
+              Text to order
+            </Button>
           </div>
         </Reveal>
       </div>

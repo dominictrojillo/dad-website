@@ -75,7 +75,9 @@ export const menu: MenuCategory[] = [
         // Quoted per pig rather than listed: size, weight, and headcount vary
         // far too much for a single number to be honest.
         price: "Market price",
-        priceNote: "Serves 40–60 · quoted by size · 2 days notice",
+        // "quoted by size" was redundant next to "Market price" and pushed the
+        // note onto a third line, orphaning a separator.
+        priceNote: "Serves 40–60 · 2 days notice",
         image: "/images/gallery/lechon-on-the-spit.jpg",
         imageAlt: "A whole lechon roasting on the spit, skin burnished deep amber",
         featured: true,
