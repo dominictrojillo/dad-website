@@ -58,8 +58,10 @@ export const menu: MenuCategory[] = [
           "A whole pig, stuffed with lemongrass and garlic, turned over coals for " +
           "hours until the skin blisters and the meat pulls apart with a fork. " +
           "This is the dish people plan a party around.",
-        price: "from $200",
-        priceNote: "Serves 40–60 · 2 days notice",
+        // Quoted per pig rather than listed: size, weight, and headcount vary
+        // far too much for a single number to be honest.
+        price: "Market price",
+        priceNote: "Serves 40–60 · quoted by size · 2 days notice",
         image: "/images/gallery/lechon-on-the-spit.jpg",
         imageAlt: "A whole lechon roasting on the spit, skin burnished deep amber",
         featured: true,
@@ -72,7 +74,7 @@ export const menu: MenuCategory[] = [
           "Pork belly rolled around lemongrass, scallion, and chili, tied by hand " +
           "and roasted the same way as the whole pig. All the crackling, sized for " +
           "a family dinner instead of a fiesta.",
-        price: "from $80",
+        price: "$150",
         priceNote: "Serves 8–12 · 2 days notice",
         image: "/images/gallery/preparing-lechon-belly.jpg",
         imageAlt: "Don tying a rolled pork belly onto the spit before roasting",
@@ -125,11 +127,11 @@ export const menu: MenuCategory[] = [
       },
       {
         slug: "caldereta",
-        name: "Caldereta",
-        altName: "Kaldereta",
+        name: "Batangas Kaldereta",
         description:
-          "Beef stewed slow in tomato, peppers, and liver sauce until it turns deep " +
-          "and glossy. The dish that fills a house with its smell all afternoon.",
+          "The southern version Don learned in Batangas — beef stewed slow in " +
+          "tomato, peppers, and liver sauce until it turns deep and glossy. The " +
+          "dish that fills a house with its smell all afternoon.",
         priceNote: "By the half or full tray",
       },
     ],

@@ -14,8 +14,8 @@ export const site = {
   /** One sentence. Shows up in Google results and link previews. */
   description:
     "Whole roast lechon, lechon belly, and Filipino home cooking for parties, " +
-    "gatherings, and celebrations in Ellicott City, Maryland. Made by hand by " +
-    "Dones Trojillo.",
+    "gatherings, and celebrations in Ellicott City, Maryland. Northern and " +
+    "southern Filipino dishes cooked by hand by Dones Trojillo.",
 
   owner: {
     name: "Dones Trojillo",
@@ -24,9 +24,9 @@ export const site = {
   },
 
   contact: {
-    phoneDisplay: "(443) 982-9256",
+    phoneDisplay: "(410) 982-9256",
     /** E.164 format. Used for tel: and sms: links — keep the +1. */
-    phoneE164: "+14439829256",
+    phoneE164: "+14109829256",
     email: "donestrojillo@gmail.com",
   },
 

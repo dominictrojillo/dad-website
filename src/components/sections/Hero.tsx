@@ -86,9 +86,9 @@ export function Hero() {
           </h1>
 
           <p className="mt-7 max-w-lg text-lead text-cream/80">
-            Whole roast lechon, hand-rolled lumpia, and the dishes{" "}
-            {site.owner.name} learned from his parents in Manila — cooked for your
-            table, your party, your celebration.
+            Whole roast lechon, hand-rolled lumpia, and dishes {site.owner.name}{" "}
+            has been cooking since he was a boy in Nueva Ecija — for your table,
+            your party, your celebration.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">
