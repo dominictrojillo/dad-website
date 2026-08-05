@@ -1,25 +1,61 @@
-Brand personality
+# Branding
 
-Warm
+## Brand Personality
 
-Family-owned
+- Warm
+- Family-owned
+- Authentic
+- Traditional Filipino cooking
+- Premium, but approachable
+- Homemade
+- Welcoming
+- Community-focused
 
-Traditional Filipino cooking
+## Visual Style
 
-Premium
+- No fast-food aesthetics.
+- Clean, modern layout.
+- Plenty of whitespace.
+- Large, high-quality food photography.
+- Dark wood textures.
+- Matte black backgrounds.
+- Warm cream sections for contrast.
+- Gold accents used sparingly.
+- Rounded corners.
+- Soft shadows.
 
-Authentic
+## Typography
 
-Homemade
+- Elegant serif font for headings.
+- Clean sans-serif font for body text.
+- Easy to read.
 
-No fast-food aesthetics.
+## Color Palette
 
-Lots of wood textures.
+- Matte Black
+- Warm Gold
+- Cream
+- Dark Brown
+- Deep Red (used sparingly)
 
-Black backgrounds.
+## Photography
 
-Warm gold accents.
+Images should feel:
+- Fresh
+- Homemade
+- High quality
+- Natural lighting
+- Close-up food shots
+- Family dining atmosphere
 
-High-quality photography.
+Avoid:
+- Stock-photo appearance
+- Overly saturated colors
+- Busy backgrounds
 
-Minimal animations.
+## Animation
+
+- Minimal animations.
+- Smooth fade-ins.
+- Gentle hover effects.
+- No flashy transitions.

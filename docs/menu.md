@@ -1,13 +1,31 @@
-Lechon
+# Menu
 
-Chicken Inasal
+## Meats
 
-Longganisa
+- Lechon
+- Chicken Inasal
+- Longganisa
+- Sisig
+- Pork BBQ
+- Caldhereta
 
-Sisig
+## Appetizers
 
-Pork BBQ
+- Lumpia
+- Pancit
 
-Lumpia
+## Rice
 
-etc.
+- Garlic Rice
+- Steamed Rice
+
+## Desserts
+
+(Add later)
+- Halo Halo
+- Taho
+
+## Drinks
+
+(Add later)
+- Sodas
