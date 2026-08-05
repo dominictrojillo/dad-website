@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Don's Comedor — design tokens
+   The whole visual language lives here. Change a value in @theme and it
+   propagates everywhere; no component hardcodes a colour or a font.
+   ========================================================================== */
+
+@theme {
+  /* --- Colour -------------------------------------------------------------
+     Neutrals are shifted warm on purpose. Pure #000/#fff read clinical and
+     cheap; these carry heat, which is the whole brand. */
+
+  --color-char: #0f0d0b; /* primary dark ground */
+  --color-char-soft: #17130f; /* raised dark surface, cards on dark */
+  --color-cacao: #3b2a20; /* dark brown, borders + secondary surfaces */
+
+  --color-ember: #c8963e; /* antique gold — accents, rules, CTA */
+  --color-ember-bright: #e0b25c; /* hover / focus state only */
+  /* Gold on cream is only 2.36:1 — unreadable and an accessibility failure.
+     This is the same hue taken deep enough to clear 4.5:1 on a light ground.
+     Rule: --color-ember on dark, --color-ember-deep on cream. Never swap them. */
+  --color-ember-deep: #8a621c; /* 4.85:1 on cream */
+
+  --color-cream: #f6f1e7; /* light ground */
+  --color-cream-dim: #e8dfce; /* muted text on cream, hairlines */
+
+  --color-sili: #8c2f2a; /* deep red — used very sparingly */
+
+  /* --- Type ---------------------------------------------------------------
+     Fraunces: warm high-contrast serif, slightly rustic, feels handmade.
+     Inter: neutral workhorse for anything you actually have to read. */
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid display sizes. clamp() means no breakpoint jumps between phone
+     and desktop — the type just breathes with the viewport. */
+  --text-display: clamp(2.75rem, 6.5vw, 5.25rem);
+  --text-display--line-height: 1;
+  --text-h1: clamp(2.25rem, 6vw, 4rem);
+  --text-h1--line-height: 1.05;
+  --text-h2: clamp(1.75rem, 4vw, 2.75rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.25rem, 2.5vw, 1.625rem);
+  --text-h3--line-height: 1.25;
+  --text-lead: clamp(1.0625rem, 1.6vw, 1.25rem);
+  --text-lead--line-height: 1.65;
+
+  /* --- Motion -------------------------------------------------------------
+     One easing curve and one duration for the entire site. Consistency of
+     motion is what separates "designed" from "animated". */
+  --ease-brand: cubic-bezier(0.16, 0.84, 0.44, 1);
+  --duration-brand: 600ms;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-char);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* A single visible focus treatment, gold, that works on dark and cream. */
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-ember);
+    color: var(--color-char);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Utilities
+   -------------------------------------------------------------------------- */
+
+@layer utilities {
+  /* Paper grain. A literal wood-texture JPEG is the obvious move here and it
+     is the wrong one — it dates fast and costs hundreds of KB. This is an
+     inline SVG turbulence filter at 4% opacity: you feel warmth and tooth,
+     you never consciously see a texture, and it weighs nothing. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Section rhythm — one scale so every band on the page agrees. */
+  .section-y {
+    padding-block: clamp(4.5rem, 11vw, 9rem);
+  }
+
+  /* Page gutter, capped so text lines never run past a readable measure. */
+  .shell {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
+  }
+
+  /* Small caps label used above section headings. */
+  .eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal
+   Elements start slightly low and transparent, then settle. Driven by
+   IntersectionObserver in <Reveal>, which sets data-visible.
+   -------------------------------------------------------------------------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity var(--duration-brand) var(--ease-brand),
+    transform var(--duration-brand) var(--ease-brand);
+}
+
+[data-reveal][data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Honour the OS setting. Nothing moves, everything is simply present. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
