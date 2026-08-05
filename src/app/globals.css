@@ -52,6 +52,9 @@
      motion is what separates "designed" from "animated". */
   --ease-brand: cubic-bezier(0.16, 0.84, 0.44, 1);
   --duration-brand: 600ms;
+
+  /* --- Space -------------------------------------------------------------- */
+  --space-section: clamp(4.5rem, 11vw, 9rem);
 }
 
 /* --------------------------------------------------------------------------
@@ -117,9 +120,29 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
-  /* Section rhythm — one scale so every band on the page agrees. */
+  /* Section rhythm — one scale so every band on the page agrees.
+     Where two sections share a background colour there is no colour change to
+     mark the join, so a full pad on both sides reads as a hole in the page.
+     The -tight variants halve it; use them on the facing edges of any two
+     same-coloured sections. */
   .section-y {
-    padding-block: clamp(4.5rem, 11vw, 9rem);
+    padding-block: var(--space-section);
+  }
+
+  .section-t {
+    padding-top: var(--space-section);
+  }
+
+  .section-b {
+    padding-bottom: var(--space-section);
+  }
+
+  .section-t-tight {
+    padding-top: calc(var(--space-section) * 0.4);
+  }
+
+  .section-b-tight {
+    padding-bottom: calc(var(--space-section) * 0.4);
   }
 
   /* Page gutter, capped so text lines never run past a readable measure. */
