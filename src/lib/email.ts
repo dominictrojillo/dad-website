@@ -11,8 +11,8 @@
  *   INQUIRY_FROM     optional, defaults to Resend's shared test sender
  *
  * Until a domain is verified, Resend only delivers from onboarding@resend.dev
- * and only to the address the Resend account was created with. Signing up as
- * donestrojillo@gmail.com therefore works immediately with no domain.
+ * and only to the address the Resend account was created with. Creating the
+ * account with Don's own inbox therefore works immediately, no domain needed.
  */
 
 import { site } from "@/content/site";

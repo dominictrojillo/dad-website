@@ -109,10 +109,10 @@ That is deliberate: it never reports success for a request it could not deliver.
 
 To turn delivery on:
 
-1. Create an account at [resend.com](https://resend.com) **using
-   `donestrojillo@gmail.com`**. Resend's shared test sender only delivers to the
-   address the account was created with, so signing up as Don means it works
-   straight away with no domain to configure.
+1. Create an account at [resend.com](https://resend.com) **using the inbox that
+   should receive the requests**. Resend's shared test sender only delivers to
+   the address the account was created with, so signing up as that inbox means
+   it works straight away with no domain to configure.
 2. Create an API key.
 3. In Vercel → Settings → Environment Variables, add `RESEND_API_KEY`, then
    redeploy.

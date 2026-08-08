@@ -23,11 +23,25 @@ export const site = {
     shortName: "Don",
   },
 
+  /**
+   * PLACEHOLDER CONTACT DETAILS — see docs/BEFORE-LAUNCH.md
+   *
+   * Don has not decided which number and address to publish, so nothing
+   * personal is on the live site. These stand in until he does.
+   *
+   * The number is from 555-0100–555-0199, a block the North American
+   * numbering plan reserves for fiction. It can never ring a real person, so
+   * there is no chance of a stranger being called by mistake.
+   *
+   * When the real details are ready: replace all three values, set
+   * `isLaunched` to true below, and redeploy. Nothing else needs touching —
+   * every phone number, mail link, and tap-to-text on the site reads from here.
+   */
   contact: {
-    phoneDisplay: "(410) 982-9256",
+    phoneDisplay: "(410) 555-0142",
     /** E.164 format. Used for tel: and sms: links — keep the +1. */
-    phoneE164: "+14109829256",
-    email: "donestrojillo@gmail.com",
+    phoneE164: "+14105550142",
+    email: "hello@donscomedor.com",
   },
 
   location: {
@@ -60,6 +74,18 @@ export const site = {
    * (donscomedor.com) is connected.
    */
   url: "https://dad-website-tawny.vercel.app",
+
+  /**
+   * Is this the real, public site yet?
+   *
+   * While false the site asks search engines not to index it, and structured
+   * data omits contact details. That keeps a placeholder phone number out of
+   * Google — which matters, because a wrong number in search results can
+   * outlive the page it came from by months.
+   *
+   * Flip to true once the real contact details above are in place.
+   */
+  isLaunched: false,
 } as const;
 
 /** Convenience links so components never rebuild these strings by hand. */

@@ -15,8 +15,8 @@ copy of the phone number.
 
 Two things to be careful with:
 
-- **`phoneDisplay`** is what people read: `"(410) 982-9256"`
-- **`phoneE164`** is what the Call and Text buttons dial: `"+14109829256"`
+- **`phoneDisplay`** is what people read: `"(410) 555-0142"`
+- **`phoneE164`** is what the Call and Text buttons dial: `"+14105550142"`
   Keep the `+1`, no spaces, no dashes.
 
 Change both if the number changes.

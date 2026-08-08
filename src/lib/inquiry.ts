@@ -50,7 +50,7 @@ export type InquiryState = {
 
 export const initialInquiryState: InquiryState = { status: "idle" };
 
-/** Digits only, so "(410) 982-9256" and "4109829256" both pass. */
+/** Digits only, so "(410) 555-0142" and "4105550142" both pass. */
 const digitsOf = (value: string) => value.replace(/\D/g, "");
 
 /** Today at midnight, local time — used so "today" itself is not rejected. */

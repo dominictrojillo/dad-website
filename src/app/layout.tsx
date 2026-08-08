@@ -41,7 +41,12 @@ export const metadata: Metadata = {
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
   },
-  robots: { index: true, follow: true },
+  // Until the real contact details are published this site stays out of search
+  // results. A placeholder phone number that gets indexed can linger in Google
+  // long after the page itself is corrected.
+  robots: site.isLaunched
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
