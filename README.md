@@ -5,6 +5,11 @@ Ellicott City, Maryland. Whole roast lechon, lechon belly, and food for parties.
 
 Built as a birthday gift.
 
+> **This site is not public yet.** It runs on placeholder contact details and
+> asks search engines not to index it, until Don decides what he wants
+> published. See **[docs/BEFORE-LAUNCH.md](docs/BEFORE-LAUNCH.md)** for the
+> handful of steps that make it live.
+
 ---
 
 ## Running it
@@ -32,7 +37,13 @@ src/
 ├── app/                 routes, root layout, global stylesheet
 │   ├── globals.css      ← all design tokens live here
 │   ├── layout.tsx       fonts, metadata, page shell
-│   └── page.tsx         home
+│   ├── page.tsx         home
+│   ├── menu/            the full menu
+│   ├── gallery/         photographs, with a lightbox
+│   ├── about/           Don's story as a timeline
+│   ├── reserve/         reservation form + its server action
+│   ├── robots.ts        blocks crawlers until site.isLaunched
+│   └── sitemap.ts
 ├── components/
 │   ├── layout/          Header, Footer, MobileActionBar
 │   ├── sections/        page sections (Hero, StoryTeaser, …)
@@ -40,7 +51,7 @@ src/
 ├── content/             ← all copy and business data
 │   ├── site.ts          name, phone, email, service area, lead times
 │   └── menu.ts          every dish, price, and photo
-docs/                    project brief + MAINTENANCE.md
+docs/                    project brief, MAINTENANCE.md, BEFORE-LAUNCH.md
 public/images/           optimized, web-ready photography
 _originals/              untouched source photos — never deleted, never served
 ```

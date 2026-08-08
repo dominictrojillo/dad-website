@@ -106,5 +106,7 @@ export const contactLinks = {
 export const navigation: ReadonlyArray<{ label: string; href: string }> = [
   { label: "Home", href: "/" },
   { label: "Menu", href: "/menu" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "About", href: "/about" },
   { label: "Reserve", href: "/reserve" },
 ];

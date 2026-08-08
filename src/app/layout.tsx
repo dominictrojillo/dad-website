@@ -4,6 +4,7 @@ import { Fraunces, Inter } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { StructuredData } from "@/components/StructuredData";
 import { site } from "@/content/site";
 
 import "./globals.css";
@@ -40,6 +41,20 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${site.owner.name} beside a whole lechon — ${site.name}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — ${site.tagline}`,
+    description: site.description,
+    images: ["/og.jpg"],
   },
   // Until the real contact details are published this site stays out of search
   // results. A placeholder phone number that gets indexed can linger in Google
@@ -66,6 +81,8 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+
+        <StructuredData />
 
         <Header />
         <main id="main">{children}</main>
