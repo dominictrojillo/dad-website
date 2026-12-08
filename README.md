@@ -1,20 +1,44 @@
 # Don's Comedor
 
-The website for **Don's Comedor** — Filipino home cooking by Dones Trojillo in
-Ellicott City, Maryland. Whole roast lechon, lechon belly, and food for parties.
+A fast, mobile-first website for **Don's Comedor**, a Filipino home-cooking and catering business run by my dad, Dones Trojillo, in Ellicott City, Maryland. Customers can browse the menu, see photos of past events, read his story, and send a catering request.
 
-Built as a birthday gift.
+**Live site:** https://dad-website-tawny.vercel.app
 
-> **This site is not public yet.** It runs on placeholder contact details and
-> asks search engines not to index it, until Don decides what he wants
-> published. See **[docs/BEFORE-LAUNCH.md](docs/BEFORE-LAUNCH.md)** for the
-> handful of steps that make it live.
+![Home page](docs/screenshots/home.jpg)
 
----
+## Why I built it
 
-## Running it
+I built this site for my dad as a birthday gift. It gives his catering business one link where customers can see the menu, prices and photos, and send a request with everything he needs to quote a price.
+
+> **Pre-launch status.** The deployed site uses a reserved fictional phone number and asks search engines not to index it, until my dad decides which contact details he wants public. [docs/BEFORE-LAUNCH.md](docs/BEFORE-LAUNCH.md) lists the steps to go live.
+
+## Key features
+
+- **Menu** grouped into Lechon, Mains, Starters & Noodles, Rice and Sweets, with photos, prices, serving sizes and lead times
+- **Reservation form** that emails catering requests through a Next.js Server Action and Resend, with spam protection (a honeypot field plus rate limiting)
+- **Photo gallery** with a lightbox, and an **About** page that tells Don's story as a timeline
+- **Mobile-first layout** with a sticky "Call / Text" bar on phones
+- **SEO-ready**: structured data, a sitemap, and a `robots.txt` that blocks crawlers until launch
+- **Owner-editable content**: every price, dish and phone number lives in one folder, with a plain-English guide for making changes
+
+## Technologies
+
+| Area | Tools |
+|---|---|
+| Framework | Next.js 15 (App Router, Server Actions, static generation) |
+| Language | TypeScript, React 19 |
+| Styling | Tailwind CSS 4 with a custom design-token theme |
+| Email | Resend API |
+| Fonts | Fraunces and Inter through `next/font` |
+| Hosting | Vercel |
+
+## Setup and running
+
+Requires Node.js 20 or newer.
 
 ```bash
+git clone https://github.com/dominictrojillo/dad-website.git
+cd dad-website
 npm install
 npm run dev          # http://localhost:3000
 ```
@@ -23,14 +47,41 @@ Other commands:
 
 ```bash
 npm run build        # production build
-npm run typecheck    # TypeScript, no emit
+npm run start        # serve the production build
+npm run typecheck    # TypeScript check, no output files
 ```
 
-Requires Node 20 or newer.
+The reservation form works without any configuration. Until a Resend API key is set, it tells visitors to text Don instead of pretending to send. To turn on email delivery, copy `.env.example` to `.env.local` and add `RESEND_API_KEY` (see [The reservation form](#the-reservation-form) below).
 
----
+## Testing
 
-## Where things live
+There is no automated test suite. Each change is checked with:
+
+```bash
+npm run typecheck    # strict TypeScript across the whole project
+npm run build        # compiles and prerenders all 11 routes; fails on any type or build error
+```
+
+Then, by hand, in `npm run dev`: every page loads at desktop and phone widths, the menu links jump to their sections, and the reservation form rejects empty required fields and shows the text-Don fallback when no API key is set.
+
+## Screenshots
+
+| Menu | Reservation form |
+|---|---|
+| ![Menu page](docs/screenshots/menu.jpg) | ![Reservation page](docs/screenshots/reserve.jpg) |
+
+**On a phone**
+
+<img src="docs/screenshots/mobile.jpg" alt="Home page on a phone" width="300">
+
+## What I learned
+
+- **Separate content from code.** My dad will never open a component file, so every price, dish and phone number lives in `src/content/`, and `docs/MAINTENANCE.md` explains how to change them without any programming.
+- **Accessibility checks catch design mistakes.** The gold accent I picked failed WCAG AA contrast on the cream background (2.36:1), so the design system has a darker gold just for light backgrounds.
+- **Handle failure honestly.** The form never reports success for a message it couldn't deliver. Without email configured, it sends the customer to text instead.
+- **Optimize images.** The gallery photos came in as 32 MB of phone screenshots. Cropping and re-encoding them brought that down to 2.2 MB without visible loss.
+
+## Project structure
 
 ```
 src/
@@ -150,3 +201,10 @@ deleted. Two things worth knowing:
 - The hero is a real 12 MP photo and is art-directed: `hero.jpg` for desktop,
   `hero-mobile.jpg` cropped tighter on Don for phones. See the comment block in
   `src/components/sections/Hero.tsx` for why.
+
+---
+
+## Author
+
+**Dominic Trojillo**, Computer Science, UMBC
+[GitHub](https://github.com/dominictrojillo) · [LinkedIn](https://www.linkedin.com/in/dominic-trojillo-654b14301/)
